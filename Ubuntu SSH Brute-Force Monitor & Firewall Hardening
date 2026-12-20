@@ -38,6 +38,18 @@ bantime = 10m
 5.Enable and start fail2ban;
 sudo systemctl enable --now fail2ban
 
+6. Test a ban and unban cleanly using a virtual machine ip connected to the internet.
+sudo fail2ban-client set sshd banip (VM ip)
+sudo fail2ban-client status sshd
+sudo fail2ban-client set sshd unbanip (VM ip)
+
+Challenges
+Virtual machine not connected to the internet, hence timing out but not ban by fail2ban after several attempts.
+
+Solution
+Switching network adapter to Nat fixed the issue.
+
+
 
 
 
