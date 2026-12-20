@@ -3,3 +3,15 @@ configures uncomplicated firewall rules (UFW) automated login-failure monitoring
 
 
 Resources
+1.cloud ubuntu server
+2. virtual machine i.e windows server
+
+Steps followed
+1.Allowing SSH before enabling UFW (uncomplicated firewall) and then running the following commands:
+sudo ufw status
+sudo ufw allow OpenSSH
+sudo ufw default deny incoming
+sudo ufw default allow outgoing
+sudo ufw enable
+
+
