@@ -18,6 +18,9 @@ sudo ufw enable
 2.Inspect Existing SSH Auth Activity using the command;
 sudo journalctl -u ssh -n 30 --no-pager
 
+
+
+
 3.Install and Configure Fail2ban for SSH using these commands;
 sudo apt update
 sudo apt install -y fail2ban
