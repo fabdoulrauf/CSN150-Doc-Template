@@ -1,0 +1,2 @@
+Project Overview
+configures uncomplicated firewall rules (UFW) automated login-failure monitoring (Fail2ban) on a cloud-hosted Ubuntu server (previously used for VPN traffic) to restrict exposed network ports and temporarily block repeated failed SSH authentication attempts.
