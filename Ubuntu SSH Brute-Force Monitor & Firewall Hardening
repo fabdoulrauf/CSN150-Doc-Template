@@ -52,6 +52,9 @@ Virtual machine not connected to the internet, hence timing out but not ban by f
 Solution
 Switching network adapter to Nat fixed the issue.
 
+Screenshots
+https://github.com/ereedsanchez/CSN150-Doc-Template/issues/6#issue-7140029965
+
 
 
 
