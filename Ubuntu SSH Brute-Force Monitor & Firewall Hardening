@@ -7,11 +7,37 @@ Resources
 2. virtual machine i.e windows server
 
 Steps followed
+Did these steps on powershell after ssh into the ubuntu cloud server
 1.Allowing SSH before enabling UFW (uncomplicated firewall) and then running the following commands:
 sudo ufw status
 sudo ufw allow OpenSSH
 sudo ufw default deny incoming
 sudo ufw default allow outgoing
 sudo ufw enable
+
+2.Inspect Existing SSH Auth Activity using the command;
+sudo journalctl -u ssh -n 30 --no-pager
+
+3.Install and Configure Fail2ban for SSH using these commands;
+sudo apt update
+sudo apt install -y fail2ban
+
+4. i. Create a local jail override so settings are not overwritten during package updates:
+
+sudo nano /etc/fail2ban/jail.d/sshd.local
+   ii. add the following confiiguration to the file;
+[sshd]
+enabled = true
+backend = systemd
+port = ssh
+maxretry = 3
+findtime = 5m
+bantime = 10m
+   iii. Save and exit
+
+5.Enable and start fail2ban;
+sudo systemctl enable --now fail2ban
+
+
 
 
